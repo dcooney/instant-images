@@ -5,6 +5,8 @@
  * @package InstantImages
  */
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template is included within function scope.
+
 $extended_active = InstantImages::instant_images_addon_valid_license( 'extended' ) && defined( 'INSTANT_IMAGES_EXTENDED_PATH' );
 $extended_url    = INSTANT_IMAGES_ADDONS_URL . 'extended/?utm_source=WPAdmin&utm_medium=InstantImages&utm_campaign=image-sizes'
 ?>
@@ -28,7 +30,7 @@ $extended_url    = INSTANT_IMAGES_ADDONS_URL . 'extended/?utm_source=WPAdmin&utm
 						<p>
 						<?php
 						// translators: Add-on URL.
-						printf( __( 'Adding custom image sizes is available with the %1$s<strong>Extended add-on</strong>%2$s.', 'instant-images' ), '<a href="' . $extended_url . '" target="_blank">', '</a>' );
+						echo wp_kses_post( sprintf( __( 'Adding custom image sizes is available with the %1$s<strong>Extended add-on</strong>%2$s.', 'instant-images' ), '<a href="' . esc_url( $extended_url ) . '" target="_blank">', '</a>' ) );
 						?>
 						</p>
 						<p>
@@ -40,22 +42,22 @@ $extended_url    = INSTANT_IMAGES_ADDONS_URL . 'extended/?utm_source=WPAdmin&utm
 				</div>
 				<div class="instant-images-extended-image-sizes--elements">
 					<div>
-						<label for="instant-images-image-size-name"><?php _e( 'Name', 'instant-images' ); ?></label>
+						<label for="instant-images-image-size-name"><?php esc_html_e( 'Name', 'instant-images' ); ?></label>
 						<input type="text" id="instant-images-image-size-name">
 					</div>
 					<div>
-						<label for="instant-images-image-size-width"><?php _e( 'Width (px)', 'instant-images' ); ?></label>
+						<label for="instant-images-image-size-width"><?php esc_html_e( 'Width (px)', 'instant-images' ); ?></label>
 						<input type="number" min="0" id="instant-images-image-size-width" value="1600">
 					</div>
 					<div>
-						<label for="instant-images-image-size-height"><?php _e( 'Height (px)', 'instant-images' ); ?></label>
+						<label for="instant-images-image-size-height"><?php esc_html_e( 'Height (px)', 'instant-images' ); ?></label>
 						<input type="number" min="0" id="instant-images-image-size-height" value="900">
 					</div>
 					<div>
-						<label for="instant-images-image-size-crop"><?php _e( 'Crop', 'instant-images' ); ?></label>
+						<label for="instant-images-image-size-crop"><?php esc_html_e( 'Crop', 'instant-images' ); ?></label>
 						<select id="instant-images-image-size-crop">
-							<option value="0"><?php _e( 'No', 'instant-images' ); ?></option>
-							<option value="1"><?php _e( 'Yes', 'instant-images' ); ?></option>
+							<option value="0"><?php esc_html_e( 'No', 'instant-images' ); ?></option>
+							<option value="1"><?php esc_html_e( 'Yes', 'instant-images' ); ?></option>
 						</select>
 					</div>
 				</div>
@@ -76,7 +78,7 @@ $extended_url    = INSTANT_IMAGES_ADDONS_URL . 'extended/?utm_source=WPAdmin&utm
 			<p><?php esc_attr_e( 'Image sizes listed below are currently enabled on your site.', 'instant-images' ); ?></p>
 			<div>
 				<div class="scroll-section scroll-section--small" id="instant-images-image-sizes">
-					<?php echo InstantImages::instant_images_display_image_sizes(); ?>
+					<?php echo InstantImages::instant_images_display_image_sizes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Values escaped within method. ?>
 				</div>
 			</div>
 		</div>

@@ -40,11 +40,11 @@ function instant_images_license( WP_REST_Request $request ) {
 		$data = json_decode( $request->get_body(), true ); // Get contents of request body.
 
 		if ( $data ) {
-			$type          = $data['type'] ? $data['type'] : 'activate'; // The type of license action.
-			$license       = $data['license'] ? $data['license'] : ''; // The type of license action.
-			$option_key    = $data['key'] ? $data['key'] : false;
-			$option_status = $data['status'] ? $data['status'] : false;
-			$item_id       = $data['id'] ? $data['id'] : ''; // The item ID in EDD.
+			$type          = ! empty( $data['type'] ) ? sanitize_key( $data['type'] ) : 'activate'; // The type of license action.
+			$license       = ! empty( $data['license'] ) ? sanitize_text_field( $data['license'] ) : ''; // The license key.
+			$option_key    = ! empty( $data['key'] ) ? sanitize_key( $data['key'] ) : false;
+			$option_status = ! empty( $data['status'] ) ? sanitize_key( $data['status'] ) : false;
+			$item_id       = ! empty( $data['id'] ) ? absint( $data['id'] ) : 0; // The item ID in EDD.
 			$type          = ! $license ? 'deactivate' : $type; // Set to deactivate if no license.
 
 			// Exit if missing params.
@@ -52,11 +52,13 @@ function instant_images_license( WP_REST_Request $request ) {
 				return false;
 			}
 
-			// Available options.
-			$option_key_array = [ 'instant_images_extended_license_key' ];
+			// Available options: license key option => license status option.
+			$allowed_options = [
+				'instant_images_extended_license_key' => 'instant_images_extended_license_status',
+			];
 
-			// Exit if option being updated isn't part of the available options.
-			if ( ! in_array( $option_key, $option_key_array, true ) ) {
+			// Exit if the options being updated aren't an allowed key/status pair.
+			if ( ! isset( $allowed_options[ $option_key ] ) || $allowed_options[ $option_key ] !== $option_status ) {
 				return false;
 			}
 
@@ -83,7 +85,7 @@ function instant_images_license( WP_REST_Request $request ) {
 					'method'    => 'POST',
 					'body'      => $api_params,
 					'timeout'   => 30,
-					'sslverify' => false,
+					'sslverify' => true,
 				]
 			);
 
@@ -92,9 +94,12 @@ function instant_images_license( WP_REST_Request $request ) {
 				wp_send_json( $response );
 			}
 
-			$license_data   = $response['body'];
-			$license_data   = json_decode( $license_data ); // decode the license data.
-			$license_status = isset( $license_data->error ) ? $license_data->error : $license_data->license;
+			$license_data = json_decode( wp_remote_retrieve_body( $response ) ); // decode the license data.
+			if ( ! is_object( $license_data ) ) {
+				wp_send_json( false );
+			}
+			$license_status = isset( $license_data->error ) ? $license_data->error : ( isset( $license_data->license ) ? $license_data->license : '' );
+			$license_status = sanitize_text_field( $license_status );
 
 			// Update the options table.
 			update_option( $option_key, $license );

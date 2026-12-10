@@ -58,18 +58,23 @@ function instant_images_download( WP_REST_Request $request ) {
 	$data = json_decode( $request->get_body(), true ); // Get contents of request body.
 
 	if ( $data ) {
-		$provider    = $data['provider'];
-		$id          = $data['id']; // Image ID.
+		$provider    = isset( $data['provider'] ) ? sanitize_key( $data['provider'] ) : ''; // Image provider.
+		$id          = isset( $data['id'] ) ? sanitize_text_field( $data['id'] ) : ''; // Image ID.
 		$image_url   = instant_images_generate_image_url( $provider, $data['image_url'], $settings->max_width, $settings->max_height ); // Image URL.
 		$filename    = sanitize_text_field( $data['filename'] ); // The filename.
-		$extension   = sanitize_text_field( $data['extension'] ); // File extension.
+		$extension   = strtolower( preg_replace( '/[^a-zA-Z0-9]/', '', (string) $data['extension'] ) ); // File extension.
 		$title       = sanitize_text_field( $data['title'] ); // Title.
 		$alt         = sanitize_text_field( $data['alt'] ); // Alt text.
 		$caption     = wp_kses_post( $data['caption'] ); // Caption text.
 		$description = ''; // Post Content.
 		$cfilename   = sanitize_title( $data['custom_filename'] ); // Custom filename.
 		$lang        = sanitize_text_field( $data['lang'] ); // Media language.
-		$parent_id   = $data['parent_id'] ? sanitize_title( $data['parent_id'] ) : 0; // Parent post ID.
+		$parent_id   = ! empty( $data['parent_id'] ) ? absint( $data['parent_id'] ) : 0; // Parent post ID.
+
+		// Only attach to a parent post the current user is allowed to edit.
+		if ( $parent_id && ! current_user_can( 'edit_post', $parent_id ) ) {
+			$parent_id = 0;
+		}
 
 		$name = ! empty( $cfilename ) ? $cfilename : $filename; // Actual filename.
 		$name = $name . '.' . $extension; // Add file extension.
@@ -93,7 +98,7 @@ function instant_images_download( WP_REST_Request $request ) {
 			 */
 			$file_type = wp_check_filetype( $url );
 
-			if ( ! $file_type || ! $file_type['ext'] && $provider ) {
+			if ( ! $file_type || ( ! $file_type['ext'] && $provider ) ) {
 				$has_error = true;
 
 				// translators: File extension.
@@ -125,14 +130,22 @@ function instant_images_download( WP_REST_Request $request ) {
 			return new WP_Error( 100, __( 'Image download failed, please try again. Errors:', 'instant-images' ) . PHP_EOL . $response->get_error_message() );
 		}
 
-		// Get Headers.
-		$type = wp_remote_retrieve_header( $response, 'content-type' );
-		if ( ! $type ) {
-			return new WP_Error( 100, __( 'Image type could not be determined.', 'instant-images' ) );
-		}
-
 		// Upload remote file.
 		$mirror = wp_upload_bits( $name, null, wp_remote_retrieve_body( $response ) );
+
+		if ( ! empty( $mirror['error'] ) || empty( $mirror['file'] ) ) {
+			return new WP_Error( 500, __( 'Attachment file not found prior to upload.', 'instant-images' ) );
+		}
+
+		/**
+		 * Security check.
+		 * Confirm the downloaded file is a real image with an allowed mime type.
+		 */
+		$type = wp_get_image_mime( $mirror['file'] );
+		if ( ! $type || ! in_array( $type, get_allowed_mime_types(), true ) ) {
+			wp_delete_file( $mirror['file'] );
+			return new WP_Error( 100, __( 'Image type could not be determined or is not allowed.', 'instant-images' ) );
+		}
 
 		// Build Attachment Data Array.
 		$attachment = [
@@ -143,12 +156,8 @@ function instant_images_download( WP_REST_Request $request ) {
 			'post_mime_type' => $type,
 		];
 
-		if ( ! $mirror['file'] ) {
-			return new WP_Error( 500, __( 'Attachment file not found prior to upload.', 'instant-images' ) );
-		}
-
 		// Resize image to max width/height. Skip GIFs.
-		if ( $file_type['ext'] !== 'gif' ) {
+		if ( $type !== 'image/gif' ) {
 			$editor = wp_get_image_editor( $mirror['file'] );
 			if ( ! is_wp_error( $editor ) ) {
 				$editor->resize( $settings->max_width, $settings->max_height, false ); // Set the max width/height.
@@ -288,6 +297,6 @@ function instant_images_generate_image_url( $provider, $url, $max_width, $max_he
  * @package InstantImages
  */
 function instant_images_remote_file_exists( $url ) {
-	$response = wp_remote_head( $url );
+	$response = wp_safe_remote_head( $url );
 	return 200 === wp_remote_retrieve_response_code( $response );
 }

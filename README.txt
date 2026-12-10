@@ -2,8 +2,8 @@
 Contributors: dcooney, connekthq
 Tags: stock photos, unsplash, free images, media library, pixabay
 Requires at least: 6.0
-Tested up to: 7.0
-Stable tag: 7.2.0
+Tested up to: 7.2
+Stable tag: 7.2.1
 License: GPLv2 or later
 License URI: <http://www.gnu.org/licenses/gpl-2.0.html>
 
@@ -179,6 +179,15 @@ How to install Instant Images.
 5. Instant Images is available in the WordPress media modal as a custom tab. It is available in front end page builder like Elementor, Beaver Builder and Divi.
 
 == Changelog ==
+
+= 7.2.1 - December 10, 2026 =
+* NEW: Added new "SEO Friendly Filenames" setting. When enabled, image filenames are generated from the image alt text or title (e.g. `woman-hiking-a-mountain-trail.jpg`) instead of the image ID. Disabled by default.
+* UPDATE: Updated plugin dependencies and packages.
+* UPDATE: Improved output escaping in admin image sizes table and settings.
+* UPDATE: Code cleanup and linting fixes.
+* FIX: Fixed PHP warning when downloading images from Unsplash.
+* FIX: Fixed PHP 8.1+ deprecation notice in the plugin installer.
+* FIX: Fixed issue where settings page navigation would not render.
 
 = 7.2.0 - June 1, 2026 =
 * UPDATE: Added updates for WordPress 7.0 release.

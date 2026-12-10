@@ -59,6 +59,15 @@ function instant_images_admin_init() {
 		'instant_images_general_settings'
 	);
 
+	// SEO Friendly Filenames.
+	add_settings_field(
+		'seo_filenames',
+		__( 'SEO Friendly Filenames', 'instant-images' ),
+		'instant_images_seo_filenames_callback',
+		'instant-images',
+		'instant_images_general_settings'
+	);
+
 	// Media Modal.
 	add_settings_field(
 		'media_modal_display',
@@ -223,6 +232,20 @@ function instant_images_auto_attribution_callback() {
 }
 
 /**
+ * Use SEO friendly filenames when uploading images.
+ *
+ * @author ConnektMedia <support@connekthq.com>
+ * @since 7.3.0
+ */
+function instant_images_seo_filenames_callback() {
+	$name  = 'seo_filenames';
+	$title = esc_attr__( 'Filenames', 'instant-images' );
+	$label = __( 'Use SEO friendly filenames generated from the image alt text or title.', 'instant-images' );
+
+	echo instant_images_settings_toggle_switch( $name, $title, $label ); // phpcs:ignore
+}
+
+/**
  * Show the Instant Images Tab in Media Modal.
  *
  * @author ConnektMedia <support@connekthq.com>
@@ -242,15 +265,15 @@ function instant_images_media_modal_display_callback() {
  * @param string $name The option name.
  * @param string $title The checkbox title.
  * @param string $label The toggle switch label.
- * @param string $default The default setting.
+ * @param string $default_value The default setting.
  * @return string The HTML for the toggle switch.
  */
-function instant_images_settings_toggle_switch( $name, $title, $label, $default = '0' ) {
+function instant_images_settings_toggle_switch( $name, $title, $label, $default_value = '0' ) {
 	$options = get_option( INSTANT_IMAGES_SETTINGS );
 	$options = is_array( $options ) ? $options : [];
 
 	if ( ! isset( $options[ $name ] ) ) {
-		$options[ $name ] = $default;
+		$options[ $name ] = $default_value;
 	}
 
 	$html  = '<div class="fake-label">' . $title . '</div>';

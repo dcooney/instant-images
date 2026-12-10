@@ -1,6 +1,5 @@
 const defaults = require('@wordpress/scripts/config/webpack.config');
 const ESLintPlugin = require('eslint-webpack-plugin');
-const StylelintPlugin = require('stylelint-webpack-plugin');
 
 /**
  * WP-Scripts Webpack config.

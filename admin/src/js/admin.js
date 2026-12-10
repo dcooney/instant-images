@@ -1,6 +1,6 @@
 import './licenses';
 
-const instant_images = instant_images || {};
+const instant_images = window.instant_images || {};
 jQuery(document).ready(function ($) {
 	'use strict';
 
@@ -47,7 +47,7 @@ jQuery(document).ready(function ($) {
 	// Close Modal.
 	$(document).on('click', '.media-modal-backdrop', function (e) {
 		e.preventDefault();
-		frame.removeClass('active');
+		$('#instant_images_modal').removeClass('active');
 	});
 
 	// Save Settings Form.
@@ -93,7 +93,10 @@ jQuery(document).ready(function ($) {
 
 			const button = document.createElement('button');
 			button.setAttribute('data-anchor', anchor);
-			button.innerHTML = icon.outerHTML + text;
+			if (icon) {
+				button.appendChild(icon.cloneNode(true));
+			}
+			button.appendChild(document.createTextNode(text));
 			nav.appendChild(button);
 
 			// Scroll to section.

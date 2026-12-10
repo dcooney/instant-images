@@ -7,7 +7,7 @@
  * Twitter: @connekthq
  * Author URI: https://connekthq.com
  * Text Domain: instant-images
- * Version: 7.2.0
+ * Version: 7.2.1
  * License: GPL
  * Copyright: Darren Cooney & Connekt Media
  *
@@ -18,8 +18,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'INSTANT_IMAGES_VERSION', '7.2.0' );
-define( 'INSTANT_IMAGES_RELEASE', 'June 1, 2026' );
+define( 'INSTANT_IMAGES_VERSION', '7.2.1' );
+define( 'INSTANT_IMAGES_RELEASE', 'December 10, 2026' );
 define( 'INSTANT_IMAGES_STORE_URL', 'https://getinstantimages.com' );
 
 /**
@@ -226,6 +226,7 @@ class InstantImages {
 		$max_width        = isset( $options['unsplash_download_w'] ) ? $options['unsplash_download_w'] : 1600; // width of download file.
 		$max_height       = isset( $options['unsplash_download_h'] ) ? $options['unsplash_download_h'] : 1200; // height of downloads.
 		$auto_attribution = isset( $options['auto_attribution'] ) ? $options['auto_attribution'] : '0'; // Auto attribution.
+		$seo_filenames    = isset( $options['seo_filenames'] ) ? $options['seo_filenames'] : '0'; // SEO friendly filenames.
 
 		// API Keys.
 		$api_options  = get_option( INSTANT_IMAGES_API_SETTINGS );
@@ -242,6 +243,7 @@ class InstantImages {
 			'max_width'        => $max_width,
 			'max_height'       => $max_height,
 			'auto_attribution' => $auto_attribution,
+			'seo_filenames'    => $seo_filenames,
 			'unsplash_api'     => $unsplash_api,
 			'pixabay_api'      => $pixabay_api,
 			'pexels_api'       => $pexels_api,
@@ -378,6 +380,7 @@ class InstantImages {
 				'lang'                    => function_exists( 'pll_current_language' ) ? pll_current_language() : '',
 				'parent_id'               => $post ? $post->ID : 0,
 				'auto_attribution'        => esc_html( $settings->auto_attribution ),
+				'seo_filenames'           => esc_html( $settings->seo_filenames ),
 				'download_width'          => esc_html( $settings->max_width ),
 				'download_height'         => esc_html( $settings->max_height ),
 				'query_debug'             => apply_filters( 'instant_images_query_debug', false ),
@@ -658,14 +661,14 @@ class InstantImages {
 			echo '<td>';
 			echo '<span>';
 			do_action( 'instant_images_image_size_before', $key );
-			echo '<strong>' . $size['label'] . '</strong>';
+			echo '<strong>' . esc_html( $size['label'] ) . '</strong>';
 			do_action( 'instant_images_image_size_after', $key );
 			echo '</span>';
 			echo '</td>';
-			echo '<td><pre>' . $key . '</pre></td>';
-			echo '<td>' . $size['width'] . '</td>';
-			echo '<td>' . $size['height'] . '</td>';
-			echo '<td>' . $crop . '</td>';
+			echo '<td><pre>' . esc_html( $key ) . '</pre></td>';
+			echo '<td>' . esc_html( $size['width'] ) . '</td>';
+			echo '<td>' . esc_html( $size['height'] ) . '</td>';
+			echo '<td>' . esc_html( $crop ) . '</td>';
 			echo '</tr>';
 		}
 		?>
