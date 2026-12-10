@@ -184,8 +184,6 @@ How to install Instant Images.
 * UPDATE: Updated plugin dependencies and packages.
 * UPDATE: Improved output escaping in admin image sizes table and settings.
 * UPDATE: Code cleanup and linting fixes.
-* SECURITY: Hardened image download endpoint. Downloaded files are now verified as allowed image types, and images can only be attached to posts the current user can edit.
-* SECURITY: Hardened license endpoint to only update allowed license options and to verify SSL when contacting the license server.
 * FIX: Fixed PHP warning when downloading images from Unsplash.
 * FIX: Fixed PHP 8.1+ deprecation notice in the plugin installer.
 * FIX: Fixed issue where settings page navigation would not render.
