@@ -140,7 +140,7 @@ export default function Filter(props) {
 			<button onClick={toggleMenu} className="filter-dropdown--button" aria-expanded={expanded ? 'true' : 'false'} ref={button}>
 				<span className="filter-dropdown--button-label">{data?.label}</span>
 				<span className="filter-dropdown--button-selected">
-					{selected.replace(/_/g, ' ')}
+					{selected.replace(/_/g, ' ').replace(/\bwordpress\b/gi, 'WordPress')}
 					<i className="fa fa-caret-down" aria-hidden="true"></i>
 				</span>
 			</button>

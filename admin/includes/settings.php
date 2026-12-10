@@ -242,15 +242,15 @@ function instant_images_media_modal_display_callback() {
  * @param string $name The option name.
  * @param string $title The checkbox title.
  * @param string $label The toggle switch label.
- * @param string $default The default setting.
+ * @param string $default_value The default setting.
  * @return string The HTML for the toggle switch.
  */
-function instant_images_settings_toggle_switch( $name, $title, $label, $default = '0' ) {
+function instant_images_settings_toggle_switch( $name, $title, $label, $default_value = '0' ) {
 	$options = get_option( INSTANT_IMAGES_SETTINGS );
 	$options = is_array( $options ) ? $options : [];
 
 	if ( ! isset( $options[ $name ] ) ) {
-		$options[ $name ] = $default;
+		$options[ $name ] = $default_value;
 	}
 
 	$html  = '<div class="fake-label">' . $title . '</div>';

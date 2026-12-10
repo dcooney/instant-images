@@ -15,8 +15,8 @@
 	fill: $purple !important;
 }
 
-button[aria-expanded="true"] .instant-images-sidebar-icon svg,
-button[aria-expanded="true"] .instant-images-sidebar-icon svg * {
+button[aria-expanded='true'] .instant-images-sidebar-icon svg,
+button[aria-expanded='true'] .instant-images-sidebar-icon svg * {
 	stroke: $purple_bright !important;
 	fill: $purple_bright !important;
 }
@@ -122,7 +122,7 @@ button[aria-expanded="true"] .instant-images-sidebar-icon svg * {
 			&::before {
 				display: none;
 			}
-			button[type="submit"] {
+			button[type='submit'] {
 				display: none;
 			}
 			input {
@@ -138,13 +138,13 @@ button[aria-expanded="true"] .instant-images-sidebar-icon svg * {
 					padding-left: 30px;
 				}
 			}
-			input[type="search"]::-webkit-input-placeholder {
+			input[type='search']::-webkit-input-placeholder {
 				font-size: 13px;
 			}
-			input[type="search"]:-moz-placeholder {
+			input[type='search']:-moz-placeholder {
 				font-size: 13px;
 			}
-			input[type="search"]:-ms-input-placeholder {
+			input[type='search']:-ms-input-placeholder {
 				font-size: 13px;
 			}
 
@@ -203,7 +203,7 @@ button[aria-expanded="true"] .instant-images-sidebar-icon svg * {
 		}
 	}
 
-	input#search-input{
+	input#search-input {
 		border: 1px solid $gb_border;
 	}
 
@@ -212,8 +212,7 @@ button[aria-expanded="true"] .instant-images-sidebar-icon svg * {
 		height: $wpblock_maxh;
 		width: $wpblock_maxw;
 		min-width: $wpblock_maxw;
-		background: $lighter_grey url("../img/ajax-loader-lg.gif") no-repeat center
-			center;
+		background: $lighter_grey url('../img/ajax-loader-lg.gif') no-repeat center center;
 		border: 1px dashed $grey;
 		border-radius: $radius;
 		&.done {
@@ -312,7 +311,7 @@ button[aria-expanded="true"] .instant-images-sidebar-icon svg * {
 			width: 100%;
 			display: block;
 			opacity: 1 !important;
-			margin: 0 0 10px;
+			margin: 0 0 5px;
 			padding: 0;
 		}
 	}

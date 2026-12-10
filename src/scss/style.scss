@@ -18,6 +18,8 @@
 @use 'partials/search-header';
 @use 'partials/add-ons/index';
 
+// Sass hoists plain CSS @import to the top of the compiled file.
+// stylelint-disable-next-line no-invalid-position-at-import-rule
 @import url('//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css');
 
 .wp-block.instant-images-block {

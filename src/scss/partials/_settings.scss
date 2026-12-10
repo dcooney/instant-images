@@ -477,12 +477,28 @@ $sticky_top: 62px;
 				border-color: $border;
 				border-radius: $radius;
 				overflow: hidden;
-				h2 {
-					margin-bottom: 5px;
+				.plugin-wrap {
+					padding-left: 130px;
+					img {
+						max-width: 92px;
+						max-height: 92px;
+					}
+					h2 {
+						margin-bottom: 5px;
+					}
+					p {
+						padding: 0;
+						margin: 0 0 5px;
+						line-height: 1.45;
+						&.plugin-author {
+							margin: 0 0 20px;
+						}
+					}
 				}
-				p {
-					padding: 0;
-					margin: 0 0 5px;
+				.activation-row {
+					display: flex;
+					align-items: center;
+					width: 100%;
 				}
 			}
 			&::after {

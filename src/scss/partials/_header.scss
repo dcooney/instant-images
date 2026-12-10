@@ -5,10 +5,11 @@
 .instant-images-header-wrap-alt {
 	h1 {
 		padding: 0;
-		margin: 4px 0 0;
+		margin: 0;
 		font-weight: 800;
 		font-size: 24px;
 		max-width: 70%;
+		line-height: 1.1;
 		@media screen and (max-width: $small) {
 			max-width: 100%;
 			width: 100%;
@@ -17,7 +18,7 @@
 		em {
 			font-weight: 400;
 			font-size: 12px;
-			background-color: rgba(0, 0, 0, 0.035);
+			background-color: rgba(0, 0, 0, 0.05);
 			color: $text_alt;
 			display: inline-block;
 			border-radius: $radius;
@@ -71,7 +72,7 @@ span.instant-images-tagline {
 
 // Upload header - Import/Upload page wp-admin/upload.php?page=instant-images
 .instant-images-header-wrap {
-	background: $lighter_grey url('../img/instant-images-icon.svg') no-repeat 25px 20px;
+	background: $lighter_grey url('../img/instant-images-icon.svg') no-repeat 25px center;
 	background-size: 48px 48px;
 	padding: 20px 25px 20px 83px;
 	min-height: 88px;
@@ -91,7 +92,7 @@ span.instant-images-tagline {
 	> div {
 		margin-left: auto;
 		display: flex;
-		gap: 5px;
+		gap: 10px;
 		padding-left: 10px;
 		@media screen and (max-width: $small) {
 			width: 100%;

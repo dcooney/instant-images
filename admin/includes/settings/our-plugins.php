@@ -24,9 +24,6 @@ if ( class_exists( 'Connekt_Plugin_Installer' ) ) {
 			[
 				'slug' => 'block-manager',
 			],
-			[
-				'slug' => 'velocity',
-			],
 		];
 		?>
 		<?php Connekt_Plugin_Installer::init( $instant_images_plugin_array ); ?>

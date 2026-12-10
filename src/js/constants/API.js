@@ -42,7 +42,7 @@ export const API = {
 	giphy: {
 		name: 'Giphy',
 		requires_key: true,
-		new: true,
+		new: false,
 		api_var: 'key',
 		icon: GiphyIcon,
 	},

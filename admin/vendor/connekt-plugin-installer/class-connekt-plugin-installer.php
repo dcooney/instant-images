@@ -156,9 +156,8 @@ if ( ! class_exists( 'Connekt_Plugin_Installer' ) ) {
 			}
 
 			// Get POST data.
-			$params = filter_input_array( INPUT_POST, FILTER_SANITIZE_STRING );
-			$nonce  = $params['nonce'];
-			$plugin = $params['plugin'];
+			$nonce  = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+			$plugin = isset( $_POST['plugin'] ) ? sanitize_key( wp_unslash( $_POST['plugin'] ) ) : '';
 
 			// Check our nonce, if they don't match then bounce!
 			if ( ! wp_verify_nonce( $nonce, 'cnkt_installer_nonce' ) ) {
@@ -221,15 +220,14 @@ if ( ! class_exists( 'Connekt_Plugin_Installer' ) ) {
 		 * @return void|string The plugin data as JSON.
 		 */
 		public function cnkt_plugin_activation() {
-			if ( ! current_user_can( 'install_plugins' ) ) {
+			if ( ! current_user_can( 'activate_plugins' ) ) {
 				// Bail early if requirements not met.
 				wp_die( esc_attr__( 'Sorry, you are not allowed to activate plugins on this site.', 'cnkt-installer' ) );
 			}
 
 			// Get POST data.
-			$params = filter_input_array( INPUT_POST, FILTER_SANITIZE_STRING );
-			$nonce  = $params['nonce'];
-			$plugin = $params['plugin'];
+			$nonce  = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+			$plugin = isset( $_POST['plugin'] ) ? sanitize_key( wp_unslash( $_POST['plugin'] ) ) : '';
 
 			// Check our nonce, if they don't match then bounce!
 			if ( ! wp_verify_nonce( $nonce, 'cnkt_installer_nonce' ) ) {

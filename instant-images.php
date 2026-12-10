@@ -7,7 +7,7 @@
  * Twitter: @connekthq
  * Author URI: https://connekthq.com
  * Text Domain: instant-images
- * Version: 7.2.0
+ * Version: 7.2.1
  * License: GPL
  * Copyright: Darren Cooney & Connekt Media
  *
@@ -18,8 +18,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'INSTANT_IMAGES_VERSION', '7.2.0' );
-define( 'INSTANT_IMAGES_RELEASE', 'June 1, 2026' );
+define( 'INSTANT_IMAGES_VERSION', '7.2.1' );
+define( 'INSTANT_IMAGES_RELEASE', 'December 10, 2026' );
 define( 'INSTANT_IMAGES_STORE_URL', 'https://getinstantimages.com' );
 
 /**
@@ -658,14 +658,14 @@ class InstantImages {
 			echo '<td>';
 			echo '<span>';
 			do_action( 'instant_images_image_size_before', $key );
-			echo '<strong>' . $size['label'] . '</strong>';
+			echo '<strong>' . esc_html( $size['label'] ) . '</strong>';
 			do_action( 'instant_images_image_size_after', $key );
 			echo '</span>';
 			echo '</td>';
-			echo '<td><pre>' . $key . '</pre></td>';
-			echo '<td>' . $size['width'] . '</td>';
-			echo '<td>' . $size['height'] . '</td>';
-			echo '<td>' . $crop . '</td>';
+			echo '<td><pre>' . esc_html( $key ) . '</pre></td>';
+			echo '<td>' . esc_html( $size['width'] ) . '</td>';
+			echo '<td>' . esc_html( $size['height'] ) . '</td>';
+			echo '<td>' . esc_html( $crop ) . '</td>';
 			echo '</tr>';
 		}
 		?>

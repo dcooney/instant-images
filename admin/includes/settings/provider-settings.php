@@ -5,6 +5,8 @@
  * @package InstantImages
  */
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template is included within function scope.
+
 $all_providers    = InstantImages::instant_img_get_providers();
 $active_providers = InstantImages::instant_img_get_active_providers();
 $all_slugs        = array_map(
