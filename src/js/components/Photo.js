@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import { usePluginContext } from '../common/pluginProvider';
 import insertImage from '../editor/utils/insertImage';
 import setFeaturedImage from '../editor/utils/setFeaturedImage';
-import { capitalizeFirstLetter, hideTooltip, showTooltip } from '../functions/helpers';
+import { capitalizeFirstLetter, generateSeoFilename, hideTooltip, showTooltip } from '../functions/helpers';
 import { unsplashDownload } from '../functions/providers/unsplash';
 import generateAttribution from '../functions/generateAttribution';
 import { __ } from '@wordpress/i18n';
@@ -19,7 +19,10 @@ export default function Photo(props) {
 	const { result, setInactive } = props;
 	const { provider, wpBlock = false, mediaModal = false, blockSidebar = false, clientId } = usePluginContext();
 
-	const { id, id: filename, permalink, title, alt, caption, attribution, extension = 'jpg', likes, dimensions, urls, user } = result;
+	const { id, permalink, title, alt, caption, attribution, extension = 'jpg', likes, dimensions, urls, user } = result;
+
+	// Default filename. Use SEO friendly filename if enabled, otherwise the image ID.
+	const filename = instant_img_localize?.seo_filenames === '1' ? generateSeoFilename({ id, alt, title }) : id;
 
 	// Deconstruct image URLs.
 	const { thumb, full, download_url } = urls;

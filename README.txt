@@ -181,6 +181,7 @@ How to install Instant Images.
 == Changelog ==
 
 = 7.2.1 - December 10, 2026 =
+* NEW: Added new "SEO Friendly Filenames" setting. When enabled, image filenames are generated from the image alt text or title (e.g. `woman-hiking-a-mountain-trail.jpg`) instead of the image ID. Disabled by default.
 * UPDATE: Updated plugin dependencies and packages.
 * UPDATE: Improved output escaping in admin image sizes table and settings.
 * UPDATE: Code cleanup and linting fixes.

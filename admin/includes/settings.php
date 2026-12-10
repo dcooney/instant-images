@@ -59,6 +59,15 @@ function instant_images_admin_init() {
 		'instant_images_general_settings'
 	);
 
+	// SEO Friendly Filenames.
+	add_settings_field(
+		'seo_filenames',
+		__( 'SEO Friendly Filenames', 'instant-images' ),
+		'instant_images_seo_filenames_callback',
+		'instant-images',
+		'instant_images_general_settings'
+	);
+
 	// Media Modal.
 	add_settings_field(
 		'media_modal_display',
@@ -218,6 +227,20 @@ function instant_images_auto_attribution_callback() {
 	$name  = 'auto_attribution';
 	$title = esc_attr__( 'Image Attribution', 'instant-images' );
 	$label = __( 'Automatically add image attribution (as captions) when uploading images.', 'instant-images' );
+
+	echo instant_images_settings_toggle_switch( $name, $title, $label ); // phpcs:ignore
+}
+
+/**
+ * Use SEO friendly filenames when uploading images.
+ *
+ * @author ConnektMedia <support@connekthq.com>
+ * @since 7.3.0
+ */
+function instant_images_seo_filenames_callback() {
+	$name  = 'seo_filenames';
+	$title = esc_attr__( 'Filenames', 'instant-images' );
+	$label = __( 'Use SEO friendly filenames generated from the image alt text or title.', 'instant-images' );
 
 	echo instant_images_settings_toggle_switch( $name, $title, $label ); // phpcs:ignore
 }

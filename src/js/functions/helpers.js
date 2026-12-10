@@ -112,3 +112,35 @@ export function gotoURL(url) {
 		window.open(url, '_blank');
 	}
 }
+
+/**
+ * Generate an SEO friendly filename from the image alt text or title.
+ *
+ * @param {Object} image       The image data.
+ * @param {string} image.id    The image ID, used as the fallback filename.
+ * @param {string} image.alt   The image alt text.
+ * @param {string} image.title The image title.
+ * @param {number} maxLength   The max length of the filename.
+ * @return {string}            The filename (without extension).
+ */
+export function generateSeoFilename({ id, alt, title }, maxLength = 60) {
+	const text = alt || title || '';
+	let slug = text
+		.toString()
+		.normalize('NFD')
+		.replace(/[̀-ͯ]/g, '') // Remove diacritics.
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, '-') // Replace non-alphanumeric characters with hyphens.
+		.replace(/^-+|-+$/g, ''); // Trim leading/trailing hyphens.
+
+	// Truncate at a word boundary.
+	if (slug.length > maxLength) {
+		slug = slug.substring(0, maxLength);
+		const lastHyphen = slug.lastIndexOf('-');
+		if (lastHyphen > 0) {
+			slug = slug.substring(0, lastHyphen);
+		}
+	}
+
+	return slug || id;
+}
